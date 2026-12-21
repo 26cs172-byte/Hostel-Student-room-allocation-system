@@ -98,5 +98,5 @@ See [ALGORITHM.md](ALGORITHM.md).
 
 
 ## Links
-- Repository: [paste URL]
+- Repository: https://github.com/26cs172-byte/Hostel-Student-room-allocation-system
 - GitHub Pages: [paste URL]
