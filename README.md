@@ -1,112 +1,86 @@
-#include <stdio.h>
-#include "common.h"
+# Hostel Room Allocation System – Team Codexa
 
-Student students[MAX_STUDENTS];
-Room rooms[MAX_ROOMS];
+C Programming Mini Project (U25RCSG01) – Project 5: Student Hostel Room Allocation System.
 
-int studentCount = 0;
-int roomCount = 0;
+## Problem
+Managing hostel rooms with paper registers causes delays and allocation errors. Student details, room occupancy and fee payments are kept separately, and finding a vacant bed takes time during admissions. This menu-driven console program registers students, allocates rooms, tracks availability, handles check-in/check-out, calculates fees and generates reports in one place.
 
-float DEFAULT_MONTHLY_FEE = 2500.0;
+## Features
+- Register, search, update and list students (guardian contact: mobile **or** landline)
+- Add rooms (block, floor, capacity) and view occupied / vacant beds
+- Allocate a bed with an optional room-size preference
+- Check-in and check-out; check-out is blocked while fee dues are pending
+- Fee calculation (rent by room size + mess charge + security deposit) and payment recording
+- Fee status, hostel report (occupancy, waiting list, fees collected / pending)
+- All data saved to files, so records survive between runs
 
-int main()
-{
-    auto int choice;
+## Unique feature: priority waiting list
+If no bed is free, a student can join a waiting list. Priority is **higher year first, then earliest registration**. When a student checks out, the system suggests the freed bed to the next eligible student and can allocate it immediately.
 
-    loadData();
+## Team and module split
+| Member | GitHub username | Module | Functions |
+|---|---|---|---|
+| Member 1 | [username] | `student.c` | registerStudent, searchStudent, displayStudent, updateStudent |
+| Member 2 | [username] | `room.c` | addRoom, viewRooms, allocateRoom, checkAvailability |
+| Member 3 | [username] | `checkin.c` | checkInStudent, vacateRoom, updateOccupancy, waitingListUpdate |
+| Member 4 | [username] | `fee.c` | calculateHostelFee, recordPayment, viewFeeStatus, generateHostelReport |
 
-    if (roomCount == 0) {
-        rooms[0] = (Room){101, "A", 1, 3, 0};
-        rooms[1] = (Room){102, "A", 1, 2, 0};
-        rooms[2] = (Room){201, "B", 2, 3, 0};
+`main.c` holds the main menu, shared data, input helpers and file handling; `hostel.h` holds the shared declarations.
 
-        roomCount = 3;
-        saveData();
-    }
+## C concepts used
+| Concept | Where |
+|---|---|
+| Arrays | `students[]`, `rooms[]`, `fees[]` |
+| Functions | every module (4+ per module) |
+| Pointers | `Student *`, `Room *`, `HostelFee *` passed to functions |
+| Structures | `Student`, `Room`, `HostelFee` |
+| Union | `GuardianContact` – mobile or landline, with a type tag |
+| File handling | `FILE *` with `students.txt`, `rooms.txt`, `fees.txt`, `payments.txt` |
+| Storage classes | `static` allocation count, `register` search counters, `auto` fee locals, `extern` shared settings |
 
-    do {
-        printf("\n====================================");
-        printf("\n CODEXA HOSTEL ROOM ALLOCATION SYSTEM");
-        printf("\n====================================");
+## Project structure
+```
+hostel.h      shared structures, union, constants, prototypes
+main.c        main menu, shared data, helpers, file load/save
+student.c     Module 1 - student records
+room.c        Module 2 - rooms and allocation
+checkin.c     Module 3 - check-in/out and waiting list
+fee.c         Module 4 - fees and reports
+ALGORITHM.md  algorithm and flowchart
+Makefile
+```
 
-        printf("\n1. Register Student");
-        printf("\n2. Search Student");
-        printf("\n3. Display Students");
-        printf("\n4. Add Room");
-        printf("\n5. View Rooms");
-        printf("\n6. Allocate Room");
-        printf("\n7. Check-in Student");
-        printf("\n8. Vacate Room");
-        printf("\n9. Update Waiting List");
-        printf("\n10. Calculate Hostel Fee");
-        printf("\n11. Record Payment");
-        printf("\n12. Generate Hostel Report");
-        printf("\n0. Exit");
+## How to compile and run
+**GCC (Linux / macOS / Windows MinGW)**
+```
+gcc -Wall -Wextra -std=c99 -o hostel main.c student.c room.c checkin.c fee.c
+./hostel
+```
+or simply `make` then `./hostel`.
 
-        printf("\n\nEnter your choice: ");
-        scanf("%d", &choice);
+**Dev-C++:** create a new Console project, add all `.c` files and `hostel.h`, then Compile and Run (F11).
 
-        switch(choice) {
+Tip: choose **5. Load sample data** from the main menu for a quick demo.
 
-            case 1:
-                registerStudent();
-                break;
+## Sample run
+```
+Student ID: 10
+Student 10 checked out of room 101.
+Suggestion: bed free in A-101. Next eligible student: Cara (ID 12, Year 4).
+Allocate this bed now (y/n): y
+Student 12 assigned to Room A-101.
+```
 
-            case 2:
-                searchStudent();
-                break;
+## Fee rule
+Monthly fee = room rent (6000 / 4500 / 3500 / 3000 / 2800 / 2600 for 1–6 beds per room) + mess charge 2500.
+Total = monthly fee × months + security deposit 5000. Rates are in `main.c`.
 
-            case 3:
-                displayStudents();
-                break;
+## Algorithm
+See [ALGORITHM.md](ALGORITHM.md).
 
-            case 4:
-                addRoom();
-                break;
+## Screenshots
+Add output screenshots in a `screenshots/` folder and link them here.
 
-            case 5:
-                viewRooms();
-                break;
-
-            case 6:
-                allocateRoom();
-                break;
-
-            case 7:
-                checkInStudent();
-                break;
-
-            case 8:
-                vacateRoom();
-                break;
-
-            case 9:
-                updateWaitingList();
-                break;
-
-            case 10:
-                calculateHostelFee();
-                break;
-
-            case 11:
-                recordPayment();
-                break;
-
-            case 12:
-                generateHostelReport();
-                break;
-
-            case 0:
-                saveData();
-                printf("\nData saved successfully!");
-                printf("\nThank you for using CODEXA!");
-                break;
-
-            default:
-                printf("\nInvalid choice!");
-        }
-
-    } while(choice != 0);
-
-    return 0;
-}# Hostel-Student-room-allocation-system
+## Links
+- Repository: [paste URL]
+- GitHub Pages: [paste URL]
