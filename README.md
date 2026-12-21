@@ -20,18 +20,19 @@ If no bed is free, a student can join a waiting list. Priority is **higher year 
 ## Team and module split
 | Member | GitHub username | Module | Functions |
 |---|---|---|---|
-| Member 1 | [username] | `student.c` | registerStudent, searchStudent, displayStudent, updateStudent |
-| Member 2 | [username] | `room.c` | addRoom, viewRooms, allocateRoom, checkAvailability |
-| Member 3 | [username] | `checkin.c` | checkInStudent, vacateRoom, updateOccupancy, waitingListUpdate |
-| Member 4 | [username] | `fee.c` | calculateHostelFee, recordPayment, viewFeeStatus, generateHostelReport |
+| Kanisha S| 26cs172-byte| `student.c` | registerStudent, searchStudent, displayStudent, updateStudent |
+| Bavya D | [username] | `room.c` | addRoom, viewRooms, allocateRoom, checkAvailability |
+| Nivashini T | Nivashini-Thirumalaisamy0510 | `checkin.c` | checkInStudent, vacateRoom, updateOccupancy, waitingListUpdate |
+| Gavisvara S| Gavisvara.s | `fee.c` | calculateHostelFee, recordPayment, viewFeeStatus, generateHostelReport |
+| Nishanth M | | `main.c`, `hostel.h` | main (menu), loadAll, saveAll, loadSampleData, readInt, readLine, readFloat, askYesNo, findStudentIndex, findRoomIndex, findFeeIndex |
 
-`main.c` holds the main menu, shared data, input helpers and file handling; `hostel.h` holds the shared declarations.
+Member 5 owns the main menu that joins the four modules, the shared header, the input-validation helpers and all file handling (`students.txt`, `rooms.txt`, `fees.txt`).
 
 ## C concepts used
 | Concept | Where |
 |---|---|
 | Arrays | `students[]`, `rooms[]`, `fees[]` |
-| Functions | every module (4+ per module) |
+| Functions | every module (4+ functions each) |
 | Pointers | `Student *`, `Room *`, `HostelFee *` passed to functions |
 | Structures | `Student`, `Room`, `HostelFee` |
 | Union | `GuardianContact` – mobile or landline, with a type tag |
@@ -79,7 +80,7 @@ Total = monthly fee × months + security deposit 5000. Rates are in `main.c`.
 See [ALGORITHM.md](ALGORITHM.md).
 
 ## Screenshots
-Add output screenshots in a `screenshots/` folder and link them here.
+
 
 ## Links
 - Repository: [paste URL]
