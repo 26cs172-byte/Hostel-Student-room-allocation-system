@@ -23,7 +23,7 @@ If no bed is free, a student can join a waiting list. Priority is **higher year 
 | Kanisha S| 26cs172-byte| `student.c` | registerStudent, searchStudent, displayStudent, updateStudent |
 | Bavya D | bavya-d| `room.c` | addRoom, viewRooms, allocateRoom, checkAvailability |
 | Nivashini T | Nivashini-Thirumalaisamy0510 | `checkin.c` | checkInStudent, vacateRoom, updateOccupancy, waitingListUpdate |
-| Gavisvara S| Gavisvara.s | `fee.c` | calculateHostelFee, recordPayment, viewFeeStatus, generateHostelReport |
+| Gavisvara S| Gavisvara-s | `fee.c` | calculateHostelFee, recordPayment, viewFeeStatus, generateHostelReport |
 | Nishanth M | mnishanth2911| `main.c`, `hostel.h` | main (menu), loadAll, saveAll, loadSampleData, readInt, readLine, readFloat, askYesNo, findStudentIndex, findRoomIndex, findFeeIndex |
 
 Member 5 owns the main menu that joins the four modules, the shared header, the input-validation helpers and all file handling (`students.txt`, `rooms.txt`, `fees.txt`).
