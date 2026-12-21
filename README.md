@@ -21,10 +21,10 @@ If no bed is free, a student can join a waiting list. Priority is **higher year 
 | Member | GitHub username | Module | Functions |
 |---|---|---|---|
 | Kanisha S| 26cs172-byte| `student.c` | registerStudent, searchStudent, displayStudent, updateStudent |
-| Bavya D | [username] | `room.c` | addRoom, viewRooms, allocateRoom, checkAvailability |
+| Bavya D | bavya-d| `room.c` | addRoom, viewRooms, allocateRoom, checkAvailability |
 | Nivashini T | Nivashini-Thirumalaisamy0510 | `checkin.c` | checkInStudent, vacateRoom, updateOccupancy, waitingListUpdate |
 | Gavisvara S| Gavisvara.s | `fee.c` | calculateHostelFee, recordPayment, viewFeeStatus, generateHostelReport |
-| Nishanth M | | `main.c`, `hostel.h` | main (menu), loadAll, saveAll, loadSampleData, readInt, readLine, readFloat, askYesNo, findStudentIndex, findRoomIndex, findFeeIndex |
+| Nishanth M | mnishanth2911| `main.c`, `hostel.h` | main (menu), loadAll, saveAll, loadSampleData, readInt, readLine, readFloat, askYesNo, findStudentIndex, findRoomIndex, findFeeIndex |
 
 Member 5 owns the main menu that joins the four modules, the shared header, the input-validation helpers and all file handling (`students.txt`, `rooms.txt`, `fees.txt`).
 
@@ -80,6 +80,21 @@ Total = monthly fee × months + security deposit 5000. Rates are in `main.c`.
 See [ALGORITHM.md](ALGORITHM.md).
 
 ## Screenshots
+ 
+<img width="365" height="97" alt="Screenshot 2026-12-21 094147" src="https://github.com/user-attachments/assets/d8977b5f-c677-4b09-920c-e841fa3bc32a" />
+<img width="391" height="320" alt="Screenshot 2026-12-21 094158" src="https://github.com/user-attachments/assets/fa60ceac-aaf3-4647-9be1-86554cca1afa" />
+<img width="391" height="320" alt="Screenshot 2026-12-21 094158 - Copy" src="https://github.com/user-attachments/assets/b7eef3d2-947e-46ab-af0f-153bdffaa188" />
+<img width="382" height="296" alt="Screenshot 2026-12-21 094306" src="https://github.com/user-attachments/assets/d66e9385-c9b3-4788-96f6-431136c1170c" />
+<img width="332" height="245" alt="Screenshot 2026-12-21 094327" src="https://github.com/user-attachments/assets/5ea438fc-ff76-469d-b8b5-56d21d94b61c" />
+<img width="493" height="176" alt="Screenshot 2026-12-21 094443" src="https://github.com/user-attachments/assets/c64f275c-6a8c-4c60-88e4-364300c7c717" />
+<img width="515" height="152" alt="Screenshot 2026-12-21 094550" src="https://github.com/user-attachments/assets/bc52a5ec-506c-4b23-97ff-f955e8995c6e" />
+<img width="278" height="142" alt="Screenshot 2026-12-21 094813" src="https://github.com/user-attachments/assets/6ccc69d3-0d2c-415c-8124-c4a869045209" />
+<img width="299" height="194" alt="Screenshot 2026-12-21 094833" src="https://github.com/user-attachments/assets/eac40931-fed9-4d6a-abde-2ed067c80c22" />
+<img width="304" height="197" alt="Screenshot 2026-12-21 094849" src="https://github.com/user-attachments/assets/fa9c8068-45ac-4dde-93c3-e4246183495c" />
+<img width="466" height="289" alt="Screenshot 2026-12-21 094908" src="https://github.com/user-attachments/assets/b791a187-c439-4a34-943b-3deccff7b63f" />
+<img width="354" height="144" alt="Screenshot 2026-12-21 094933" src="https://github.com/user-attachments/assets/b6992a6c-d9af-45de-9091-3a9c30a7bc44" />
+<img width="391" height="320" alt="Screenshot 2026-12-21 094158 - Copy" src="https://github.com/user-attachments/assets/1ae6f1fb-6283-42f5-b5e9-96ffbde39a09" />
+
 
 
 ## Links
